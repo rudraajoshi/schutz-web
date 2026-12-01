@@ -1,0 +1,11 @@
+{
+  "title": "schutz.bytanishkagada",
+  "description": "Explore Schutz child-safety wearables, try a simulated SOS experience, and use a parent app prototype to review location, safe zones, alerts, and trusted contacts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
