@@ -45,12 +45,12 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 }
 
 const steps = [
-  ["Worn quietly", "Maya clips Schutz to her clothing before leaving for school."],
+  ["Worn quietly", "Aarya clips Schutz to her clothing before leaving for school."],
   ["Intentional press", "She presses and holds the physical SOS button."],
   ["Signal initiated", "Schutz begins a simulated emergency alert sequence."],
   ["Parent notified", "The connected Parent App receives the alert."],
   ["Location shared", "Her guardian sees the latest simulated location and responds."],
-  ["Help acknowledged", "Maya knows that someone she trusts is responding."],
+  ["Help acknowledged", "Aarya knows that someone she trusts is responding."],
 ];
 
 const appNav: { id: AppScreen; label: string; icon: IconName }[] = [
@@ -115,9 +115,9 @@ function ParentApp() {
 
   let content: React.ReactNode;
   if (screen === "home") content = <>
-    <Header eyebrow="MONDAY, 24 JUNE" title="Good afternoon, Maya"/>
+    <Header eyebrow="MONDAY, 24 JUNE" title="Good afternoon, Aarya"/>
     <div className="sim-label">Prototype · simulated information</div>
-    <div className="child-strip"><div className="child-avatar">M</div><div><b>Maya Carter</b><small>Schutz One · with Maya</small></div><span className="status-pill">All okay</span></div>
+    <div className="child-strip"><div className="child-avatar">A</div><div><b>Aarya Carter</b><small>Schutz One · with Aarya</small></div><span className="status-pill">All okay</span></div>
     {quickStats}
     <div className="app-grid">
       <section className="app-card map-card"><div className="card-title"><span><small>LAST KNOWN LOCATION</small><b>Westfield School</b></span><button onClick={() => setScreen("location")}>View live <Icon name="arrow" size={15}/></button></div><MapVisual moved={moved}/><p className="location-line"><Icon name="shield" size={17}/> Inside School safe zone · updated just now</p></section>
@@ -126,7 +126,7 @@ function ParentApp() {
     <div className="sos-history" onClick={() => setScreen("alerts")}><span className="sos-icon">SOS</span><span><b>No active alerts</b><small>View SOS history and response status</small></span><Icon name="arrow"/></div>
   </>;
   else if (screen === "location") content = <>
-    <Header eyebrow="LIVE LOCATION" title="Maya's location"/>
+    <Header eyebrow="LIVE LOCATION" title="Aarya's location"/>
     <div className="sim-label">Simulation only · not connected to GPS</div>
     <section className="app-card live-map"><MapVisual moved={moved}/><button className="recenter" onClick={() => { setMoved(!moved); flash("Simulated location updated"); }}><Icon name="pin" size={18}/> {moved ? "Recenter" : "Move simulation"}</button></section>
     {quickStats}
@@ -134,7 +134,7 @@ function ParentApp() {
   </>;
   else if (screen === "zones") content = <>
     <Header eyebrow="PLACES" title="Safe zones"/>
-    <p className="app-intro">Receive a simulated notification when Maya enters or leaves a trusted place.</p>
+    <p className="app-intro">Receive a simulated notification when Aarya enters or leaves a trusted place.</p>
     <section className="app-card zone-map"><MapVisual/><button className="recenter"><Icon name="plus" size={18}/> Map view</button></section>
     <div className="section-row"><b>Trusted places</b><button onClick={() => setAddMode("zone")}><Icon name="plus" size={16}/> Add zone</button></div>
     <div className="zone-list">{zones.map((zone, i) => <div className="zone-item" key={zone.name}><span className="zone-symbol"><Icon name={i === 0 ? "home" : "pin"}/></span><span><b>{zone.name}</b><small>{zone.detail}<br/>Notify on entry and exit</small></span><Toggle on={zone.enabled} setOn={() => toggleZone(i)}/></div>)}</div>
@@ -142,7 +142,7 @@ function ParentApp() {
   else if (screen === "alerts") content = <>
     <Header eyebrow="EMERGENCY" title="SOS alerts"/>
     <div className="sim-label">Demonstration only · no emergency services contacted</div>
-    <section className="alert-demo"><div className="alert-top"><span className="sos-icon">SOS</span><span><small>SIMULATED ALERT</small><b>Maya activated SOS</b><em>Today, 15:42 · delivered</em></span></div><MapVisual/><p><Icon name="pin" size={17}/> Last known: 18 Brook Lane, Westfield</p><div className="response-actions"><button onClick={() => flash("Simulated call action") }><Icon name="phone"/> Call Maya</button><button onClick={() => flash("Daniel notified") }><Icon name="users"/> Guardian</button><button onClick={() => flash("Directions previewed") }><Icon name="route"/> Directions</button></div><button className="acknowledge" onClick={() => flash("Alert marked as acknowledged")}><Icon name="check"/> Acknowledge alert</button></section>
+    <section className="alert-demo"><div className="alert-top"><span className="sos-icon">SOS</span><span><small>SIMULATED ALERT</small><b>Aarya activated SOS</b><em>Today, 15:42 · delivered</em></span></div><MapVisual/><p><Icon name="pin" size={17}/> Last known: 18 Brook Lane, Westfield</p><div className="response-actions"><button onClick={() => flash("Simulated call action") }><Icon name="phone"/> Call Aarya</button><button onClick={() => flash("Daniel notified") }><Icon name="users"/> Guardian</button><button onClick={() => flash("Directions previewed") }><Icon name="route"/> Directions</button></div><button className="acknowledge" onClick={() => flash("Alert marked as acknowledged")}><Icon name="check"/> Acknowledge alert</button></section>
     <div className="section-row"><b>Previous simulations</b></div>
     <div className="history-alert"><span>12 JUN</span><div><b>Test alert · acknowledged</b><small>Home · 18:05 · response in 42 sec</small></div><Icon name="arrow"/></div>
   </>;
@@ -155,14 +155,14 @@ function ParentApp() {
   </>;
   else if (screen === "settings") content = <>
     <Header eyebrow="SCHUTZ ONE" title="Device settings"/>
-    <div className="device-hero"><div className="mini-device"/><div><span className="status-pill">Connected</span><h4>Maya's Schutz</h4><p>Last synchronised just now</p></div></div>
+    <div className="device-hero"><div className="mini-device"/><div><span className="status-pill">Connected</span><h4>Aarya's Schutz</h4><p>Last synchronised just now</p></div></div>
     {quickStats}
     <section className="settings-list"><h4>Notifications & permissions</h4>{["Low battery reminder", "Connectivity reminder", "Location permissions"].map((item, i) => <div key={item}><span><b>{item}</b><small>{i === 2 ? "Allowed while using app" : "Notify the parent app"}</small></span><Toggle on={preferences[i]} setOn={(value) => setPreferences(preferences.map((p, n) => n === i ? value : p))}/></div>)}</section>
     <button className="troubleshoot" onClick={() => flash("Connection check complete · all okay")}><Icon name="settings"/> Run basic connection check <Icon name="arrow"/></button>
   </>;
   else content = <>
-    <Header eyebrow="CHILD PROFILE" title="Maya Carter"/>
-    <div className="profile-hero"><div className="large-avatar">M</div><h4>Maya Carter</h4><p>Age group 10–12</p><button onClick={() => flash("Profile editing enabled")}>Edit profile</button></div>
+    <Header eyebrow="CHILD PROFILE" title="Aarya Carter"/>
+    <div className="profile-hero"><div className="large-avatar">A</div><h4>Aarya Carter</h4><p>Age group 10–12</p><button onClick={() => flash("Profile editing enabled")}>Edit profile</button></div>
     <section className="profile-details"><div><small>CONNECTED DEVICE</small><b>Schutz One · SZ-0142</b></div><div><small>EMERGENCY SETUP</small><b>{contacts.length} trusted contacts</b></div><div><small>LEARNING PROGRESS</small><b>4 of 8 lessons completed</b></div><div className="progress"><span style={{ width: "50%" }}/></div></section>
   </>;
 
@@ -205,7 +205,7 @@ function SOSDemo() {
       <div className="state-track">{states.map((s, i) => <button key={s} className={state === i ? "active" : state > i ? "done" : ""} onClick={() => setState(i)}><i>{state > i ? "✓" : i + 1}</i><span>{s}</span></button>)}</div>
       <div className="sos-split">
         <div className="device-side"><div className="demo-label">CHILD'S DEVICE · SIMULATION</div><div className={`wearable ${state >= 2 ? "activated" : ""}`}><span className="device-hole"/><button onPointerDown={startHold} onPointerUp={cancelHold} onPointerLeave={cancelHold} onContextMenu={e => e.preventDefault()}><span>SOS</span><i style={{ "--progress": `${progress * 3.6}deg` } as React.CSSProperties}/></button></div><h3>{state === 0 ? "Ready when it matters." : states[state]}</h3><p>{state === 0 ? "Press and hold the centre for 3 seconds to begin the demonstration." : state === 1 ? `Keep holding · ${Math.ceil((100 - progress) / 34)} seconds` : state < 4 ? "The wearable confirms that the simulated signal has been sent." : "A trusted person has seen the alert and is responding."}</p>{state === 1 && <button className="cancel" onClick={() => { cancelHold(); setState(0); }}>Cancel activation</button>}</div>
-        <div className={`phone-side state-${state}`}><div className="phone"><div className="phone-bar"><span>9:41</span><i/></div>{state < 2 ? <div className="phone-calm"><span className="schutz-mark">schutz</span><div className="calm-icon"><Icon name="shield" size={32}/></div><h4>Maya is all okay</h4><p>Device connected · location updated now</p><MapVisual/></div> : <div className="incoming"><div className="incoming-head"><span className="sos-icon">SOS</span><div><small>{state === 2 ? "SENDING…" : "EMERGENCY ALERT"}</small><h4>Maya needs you</h4><p>Activated at 15:42</p></div></div><MapVisual/><div className="alert-address"><Icon name="pin"/><span><b>18 Brook Lane, Westfield</b><small>Last known location · ±12 m</small></span></div><div className="phone-actions"><button onClick={() => setState(4)}><Icon name="phone"/><span>Respond</span></button><button onClick={() => setState(4)}><Icon name="route"/><span>Directions</span></button></div>{state === 4 && <button className="acknowledge" onClick={() => setState(5)}>Let Maya know help is coming</button>}{state === 5 && <div className="help-confirmed"><Icon name="check"/><b>Help acknowledged</b></div>}</div>}</div><p className="prototype-note">Interactive prototype · no real call, GPS, or notification is used</p></div>
+        <div className={`phone-side state-${state}`}><div className="phone"><div className="phone-bar"><span>9:41</span><i/></div>{state < 2 ? <div className="phone-calm"><span className="schutz-mark">schutz</span><div className="calm-icon"><Icon name="shield" size={32}/></div><h4>Aarya is all okay</h4><p>Device connected · location updated now</p><MapVisual/></div> : <div className="incoming"><div className="incoming-head"><span className="sos-icon">SOS</span><div><small>{state === 2 ? "SENDING…" : "EMERGENCY ALERT"}</small><h4>Aarya needs you</h4><p>Activated at 15:42</p></div></div><MapVisual/><div className="alert-address"><Icon name="pin"/><span><b>18 Brook Lane, Westfield</b><small>Last known location · ±12 m</small></span></div><div className="phone-actions"><button onClick={() => setState(4)}><Icon name="phone"/><span>Respond</span></button><button onClick={() => setState(4)}><Icon name="route"/><span>Directions</span></button></div>{state === 4 && <button className="acknowledge" onClick={() => setState(5)}>Let Aarya know help is coming</button>}{state === 5 && <div className="help-confirmed"><Icon name="check"/><b>Help acknowledged</b></div>}</div>}</div><p className="prototype-note">Interactive prototype · no real call, GPS, or notification is used</p></div>
       </div>
     </div>
   );
